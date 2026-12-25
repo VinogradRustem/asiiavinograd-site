@@ -29,7 +29,9 @@ export default function Home() {
   const [modalOpen, setModalOpen] = useState(false);
   const openModal = () => setModalOpen(true);
 
-  const aboutItems = t.raw('about.items') as { label: string; sub: string }[];
+  type Credential = { period: string; label: string; sub: string };
+  const education = t.raw('about.education') as Credential[];
+  const [cardiology, nicu, coordination] = t.raw('about.practice') as Credential[];
   const curriculumItems = t.raw('curriculum.items') as { title: string; topics: string; free: boolean; slug: string }[];
   const englishFeatures = t.raw('curriculum.english_features') as string[];
   const SEC_RU: Record<string, string> = { 'nephrology-pulmonology': 'Нефрология и пульмонология', immunology: 'Иммунология', 'gi-hepatology': 'ЖКТ',
@@ -193,18 +195,55 @@ export default function Home() {
                 <p className="text-[19px] font-medium leading-snug tracking-[-0.01em] text-ink md:text-[22px]">{t('about.p1')}</p>
                 <p className="mt-5 text-[16px] leading-relaxed text-muted">{t('about.p2')}</p>
               </div>
-              <div className="grid gap-3 sm:grid-cols-2">
-                {aboutItems.map((item, i) => (
-                  <div key={item.label} className="card flex gap-4 p-5">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-mist text-[13px] font-medium text-slate">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
+              <div className="grid flex-1 gap-3 sm:grid-cols-2">
+                {/* Education timeline */}
+                <div className="card flex flex-col p-6 md:p-7">
+                  <h3 className="text-sm font-medium text-steel">{t('about.education_title')}</h3>
+                  <ol className="mt-6 flex flex-1 flex-col justify-between">
+                    {education.map((item, i) => (
+                      <li key={item.label} className={`relative pl-7 ${i < education.length - 1 ? 'pb-7' : ''}`}>
+                        {i < education.length - 1 && <span className="absolute bottom-0 left-[5px] top-3 w-px bg-steel/35" aria-hidden />}
+                        <span
+                          className={`absolute left-0 top-1.5 h-[11px] w-[11px] rounded-full ring-4 ring-white/80 ${
+                            i === education.length - 1 ? 'bg-slate' : 'bg-steel/60'
+                          }`}
+                          aria-hidden
+                        />
+                        <div className="text-[13px] font-medium text-steel">{item.period}</div>
+                        <div className="mt-1 text-[19px] font-medium leading-snug tracking-[-0.01em] text-ink">{item.label}</div>
+                        <div className="mt-1 text-[14px] leading-snug text-muted">{item.sub}</div>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+
+                {/* Clinical practice */}
+                <div className="flex flex-col gap-3">
+                  <div className="card-dark relative flex min-h-[200px] flex-1 flex-col justify-between overflow-hidden p-6 md:p-7">
+                    <div className="text-[13px] text-white/60">{cardiology.period}</div>
+                    <Ecg className="pointer-events-none h-12 w-full text-white/35" />
                     <div>
-                      <div className="text-[16px] font-medium leading-snug text-ink">{item.label}</div>
-                      <div className="mt-1 text-[14px] leading-snug text-muted">{item.sub}</div>
+                      <div className="text-[24px] font-medium leading-tight tracking-[-0.02em]">{cardiology.label}</div>
+                      <div className="mt-1 text-[14px] leading-snug text-white/65">{cardiology.sub}</div>
                     </div>
                   </div>
-                ))}
+                  <div className="card-solid p-6 md:p-7">
+                    <div className="text-[13px] font-medium text-steel">{nicu.period}</div>
+                    <div className="mt-1 text-[19px] font-medium leading-snug tracking-[-0.01em] text-ink">{nicu.label}</div>
+                    <div className="mt-1 text-[14px] leading-snug text-muted">{nicu.sub}</div>
+                  </div>
+                </div>
+
+                {/* Current role */}
+                <div className="card flex flex-col gap-2 px-6 py-5 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between sm:gap-6 md:px-7">
+                  <div>
+                    <div className="text-[16px] font-medium leading-snug text-ink">{coordination.label}</div>
+                    <div className="mt-1 text-[14px] leading-snug text-muted">{coordination.sub}</div>
+                  </div>
+                  <span className="shrink-0 self-start rounded-full bg-white px-3.5 py-1.5 text-[13px] font-medium text-slate sm:self-auto">
+                    {coordination.period}
+                  </span>
+                </div>
               </div>
             </div>
           </div>
