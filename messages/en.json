@@ -29,31 +29,40 @@
     "tag": "About",
     "title": "Credentials & Experience",
     "p1": "I am a physician, cardiologist, and researcher — preparing for USMLE Step 1 alongside my students.",
-    "p2": "My path includes medical school at Bashkir State Medical University, cardiology residency, and a PhD from Harbin Medical University in China. I also have 2.5 years of NICU nursing experience, which shaped my passion for neonatology and pediatrics.",
-    "items": [
+    "p2": "My path includes medical school at Bashkir State Medical University, cardiology residency, and a PhD from Harbin Medical University. I also have 2.5 years of NICU nursing experience, which shaped my passion for neonatology and pediatrics.",
+    "education_title": "Education",
+    "education": [
       {
+        "period": "2017",
         "label": "MD",
-        "sub": "Bashkir State Medical University, 2017"
+        "sub": "Bashkir State Medical University"
       },
       {
+        "period": "2017–2019",
         "label": "Cardiology Residency",
-        "sub": "BSMU, 2017–2019"
+        "sub": "BSMU"
       },
       {
-        "label": "PhD Internal Medicine",
-        "sub": "Harbin Medical University, China, 2022"
-      },
+        "period": "2022",
+        "label": "PhD, Internal Medicine",
+        "sub": "Harbin Medical University"
+      }
+    ],
+    "practice": [
       {
-        "label": "NICU Nurse",
-        "sub": "Republican Children's Hospital, Ufa, 2015–2017"
-      },
-      {
+        "period": "2021–2025",
         "label": "Cardiologist",
-        "sub": "Belebey Central District Hospital, 2021–2025"
+        "sub": "Central District Hospital"
       },
       {
+        "period": "2015–2017",
+        "label": "NICU Nurse",
+        "sub": "Republican Children's Hospital"
+      },
+      {
+        "period": "2026 — present",
         "label": "International Patient Coordination Manager",
-        "sub": "APEX Hospital Phuket, 2026–present"
+        "sub": "APEX Hospital"
       }
     ]
   },
